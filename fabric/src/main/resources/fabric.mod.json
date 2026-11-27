@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "license": "${license}",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "*",
+  "mixins": [
+    "furnacecollect.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "my.celium.org.furnacecollect.fabric.FurnaceCollectFabric"
+    ],
+    "client": [
+      "my.celium.org.furnacecollect.fabric.FurnaceCollectFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_line}",
+    "java": ">=${java_version}"
+  },
+  "recommends": {
+    "mycel": ">=${mycel_version}"
+  },
+  "breaks": {
+    "mycel": "<${mycel_version}"
+  }
+}

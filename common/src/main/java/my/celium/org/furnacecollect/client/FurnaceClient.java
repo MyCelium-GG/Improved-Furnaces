@@ -1,0 +1,82 @@
+package my.celium.org.furnacecollect.client;
+
+import my.celium.org.furnacecollect.FurnaceCollectMod;
+import my.celium.org.furnacecollect.net.FurnaceRequest;
+import my.celium.org.furnacecollect.net.FurnaceStatus;
+import my.celium.org.network.MycelNetwork;
+import net.minecraft.util.Util;
+
+/** What the client knows about the furnaces around it: the server's last answer and the last click. Client only. */
+public final class FurnaceClient {
+    /** How often an open furnace screen asks for fresh numbers. */
+    static final long QUERY_EVERY_MS = 500;
+    /** How long the last click's message stays. */
+    static final long RESULT_SHOWN_MS = 6000;
+
+    private static FurnaceStatus last;
+    private static long lastReceived;
+    private static long lastQuery;
+    private static String result = "";
+    private static int resultAmount;
+    private static long resultAt;
+
+    private FurnaceClient() {
+    }
+
+    /** On the client thread when the server answers. */
+    public static void receive(FurnaceStatus status) {
+        last = status;
+        lastReceived = Util.getMillis();
+        if (!status.result().isEmpty()) {
+            result = status.result();
+            resultAmount = status.amount();
+            resultAt = lastReceived;
+        }
+    }
+
+    /** Whether the server has Furnace Collect (always true in singleplayer). */
+    static boolean serverHasMod() {
+        try {
+            return FurnaceCollectMod.request != null && MycelNetwork.canSendToServer(FurnaceCollectMod.request);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Asks for fresh numbers if the last ask is old enough. Called every frame while a furnace screen is open. */
+    static void queryIfDue() {
+        long now = Util.getMillis();
+        if (now - lastQuery >= QUERY_EVERY_MS) {
+            send(FurnaceRequest.QUERY);
+        }
+    }
+
+    static void send(int action) {
+        if (!serverHasMod()) {
+            return;
+        }
+        lastQuery = Util.getMillis();
+        MycelNetwork.sendToServer(FurnaceCollectMod.request, new FurnaceRequest(action, FurnaceCollectMod.radius.get()));
+    }
+
+    /** The last answer, or {@code null} before the first one. */
+    static FurnaceStatus status() {
+        return last;
+    }
+
+    /** The last click's message key, or {@code ""} once it is old. */
+    static String result() {
+        return Util.getMillis() - resultAt < RESULT_SHOWN_MS ? result : "";
+    }
+
+    static int resultAmount() {
+        return resultAmount;
+    }
+
+    /** Forgets everything, e.g. when leaving a world. */
+    public static void clear() {
+        last = null;
+        result = "";
+        lastQuery = 0;
+    }
+}
