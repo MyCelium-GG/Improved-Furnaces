@@ -19,6 +19,10 @@ public final class FurnaceClient {
     private static String result = "";
     private static int resultAmount;
     private static long resultAt;
+    /** The radius being dragged on the slider, not saved yet; 0 when not dragging. */
+    private static int previewRadius;
+    /** Fastest asking rate while dragging. */
+    static final long PREVIEW_EVERY_MS = 150;
 
     private FurnaceClient() {
     }
@@ -56,7 +60,17 @@ public final class FurnaceClient {
             return;
         }
         lastQuery = Util.getMillis();
-        MycelNetwork.sendToServer(FurnaceCollectMod.request, new FurnaceRequest(action, FurnaceCollectMod.radius.get()));
+        int radius = previewRadius > 0 ? previewRadius : FurnaceCollectMod.radius.get();
+        MycelNetwork.sendToServer(FurnaceCollectMod.request, new FurnaceRequest(action, radius));
+    }
+
+    /** While the slider is dragged: ask with that radius (a few times a second at most). 0 ends it. */
+    static void preview(int radius) {
+        int old = previewRadius;
+        previewRadius = radius;
+        if (radius > 0 && radius != old && Util.getMillis() - lastQuery >= PREVIEW_EVERY_MS) {
+            send(FurnaceRequest.QUERY);
+        }
     }
 
     /** The last answer, or {@code null} before the first one. */
@@ -78,5 +92,6 @@ public final class FurnaceClient {
         last = null;
         result = "";
         lastQuery = 0;
+        previewRadius = 0;
     }
 }

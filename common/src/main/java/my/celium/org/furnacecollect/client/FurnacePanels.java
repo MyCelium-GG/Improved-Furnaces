@@ -1,7 +1,6 @@
 package my.celium.org.furnacecollect.client;
 
 import java.util.List;
-import java.util.Locale;
 
 import my.celium.org.furnacecollect.FurnaceCollectMod;
 import my.celium.org.furnacecollect.net.FurnaceRequest;
@@ -163,7 +162,7 @@ public final class FurnacePanels {
         boolean server = FurnaceClient.serverHasMod();
         int x = controlsX + PAD;
         slider.setPosition(x, panelY + 18);
-        refuel.setPosition(x, panelY + 42);
+        refuel.setPosition(x, panelY + 52);
         collect.setPosition(x, panelY + imageHeight - PAD - 20);
         for (AbstractWidget widget : widgets) {
             widget.visible = controlsShown;
@@ -194,17 +193,17 @@ public final class FurnacePanels {
                 mouseX, mouseY, Component.translatable("furnacecollect.info.furnaces.tip", status.active(), status.full(),
                         status.radius()));
         rowY += ROW;
-        row(gfx, font, ICON_INPUT, Component.translatable("furnacecollect.info.to_smelt", status.toSmelt()), LABEL, x, rowY,
+        row(gfx, font, ICON_INPUT, Component.translatable("furnacecollect.info.to_smelt", Numbers.count(status.toSmelt())), LABEL, x, rowY,
                 mouseX, mouseY, Component.translatable("furnacecollect.info.to_smelt.tip"));
         rowY += ROW;
-        row(gfx, font, ICON_READY, Component.translatable("furnacecollect.info.ready", status.ready()),
+        row(gfx, font, ICON_READY, Component.translatable("furnacecollect.info.ready", Numbers.count(status.ready())),
                 status.ready() > 0 ? GOOD : LABEL, x, rowY, mouseX, mouseY, Component.translatable("furnacecollect.info.ready.tip"));
         rowY += ROW;
-        row(gfx, font, ICON_XP, Component.translatable("furnacecollect.info.xp", xp(status.xp())), LABEL, x, rowY,
+        row(gfx, font, ICON_XP, Component.translatable("furnacecollect.info.xp", Numbers.xp(status.xp())), LABEL, x, rowY,
                 mouseX, mouseY, Component.translatable("furnacecollect.info.xp.tip"));
         rowY += ROW;
         Component time = status.ticksLeft() <= 0 ? Component.translatable("furnacecollect.info.time.done")
-                : Component.translatable("furnacecollect.info.time", time(status.ticksLeft()));
+                : Component.translatable("furnacecollect.info.time", Numbers.time(status.ticksLeft()));
         row(gfx, font, ICON_TIME, time, LABEL, x, rowY, mouseX, mouseY, Component.translatable("furnacecollect.info.time.tip"));
         rowY += ROW;
         Component fuel = status.noFuel() > 0 ? Component.translatable("furnacecollect.info.no_fuel", status.noFuel())
@@ -230,7 +229,7 @@ public final class FurnacePanels {
                 continue;
             }
             gfx.item(stack, sx + 1, sy + 1);
-            gfx.itemDecorations(font, stack, sx + 1, sy + 1, count(entries.get(i).count()));
+            slotCount(gfx, font, Numbers.count(entries.get(i).count()), sx, sy);
             if (mouseX >= sx && mouseX < sx + SLOT && mouseY >= sy && mouseY < sy + SLOT) {
                 gfx.setTooltipForNextFrame(font, stack, mouseX, mouseY);
             }
@@ -254,8 +253,20 @@ public final class FurnacePanels {
         panel(gfx, x, y, WIDTH, imageHeight);
         title(gfx, font, Component.translatable("furnacecollect.controls.title"), x, y);
 
+        // Right under the slider, so moving it shows at once what it reaches.
+        Component range;
+        if (!server) {
+            range = Component.translatable("furnacecollect.no_server.short");
+        } else if (status == null || status.radius() != slider.radius()) {
+            range = Component.translatable("furnacecollect.controls.counting");
+        } else {
+            range = Component.translatable(status.furnaces() == 1 ? "furnacecollect.controls.in_range.one"
+                    : "furnacecollect.controls.in_range", status.furnaces());
+        }
+        centered(gfx, font, range, x, y + 40, LABEL);
+
         // The furnace's arrow, filled as far as the work in range is done.
-        int arrowY = y + 70;
+        int arrowY = y + 80;
         int arrowX = x + (WIDTH - 24) / 2;
         gfx.blit(RenderPipelines.GUI_TEXTURED, FURNACE_TEXTURE, arrowX, arrowY, 79f, 34f, 24, 16, 256, 256);
         if (status != null && server) {
@@ -267,20 +278,17 @@ public final class FurnacePanels {
             if (status.active() > 0 && status.noFuel() < status.active()) {
                 gfx.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_SPRITE, arrowX - 18, arrowY + 1, 14, 14);
             }
-            Component done = Component.translatable("furnacecollect.controls.progress", status.ready(), total);
-            gfx.centeredText(font, done, x + WIDTH / 2, arrowY + 20, LABEL);
+            centered(gfx, font, Component.translatable("furnacecollect.controls.progress", Numbers.count(status.ready()), Numbers.count(total)),
+                    x, arrowY + 20, LABEL);
         }
 
-        // What the last click did.
+        // What the last click did: one short line above Collect All.
         String result = FurnaceClient.result();
         if (!result.isEmpty()) {
             boolean bad = result.endsWith("_off") || result.equals("inventory_full") || result.equals("no_fuel_items")
                     || result.equals("spectator") || result.equals("collected_full");
-            gfx.textWithWordWrap(font, Component.translatable("furnacecollect.result." + result, FurnaceClient.resultAmount()),
-                    x + PAD, arrowY + 34, WIDTH - 2 * PAD, bad ? WARN : GOOD, false);
-        } else if (!server) {
-            gfx.textWithWordWrap(font, Component.translatable("furnacecollect.no_server"), x + PAD, arrowY + 34,
-                    WIDTH - 2 * PAD, LABEL, false);
+            centered(gfx, font, Component.translatable("furnacecollect.result." + result, Numbers.count(FurnaceClient.resultAmount())),
+                    x, collect.getY() - 12, bad ? WARN : GOOD);
         }
     }
 
@@ -289,6 +297,27 @@ public final class FurnacePanels {
     private static void title(GuiGraphicsExtractor gfx, Font font, Component text, int x, int y) {
         String s = font.plainSubstrByWidth(text.getString(), WIDTH - 2 * PAD);
         gfx.text(font, s, x + (WIDTH - font.width(s)) / 2, y + 6, LABEL, false);
+    }
+
+    /** One line centred in a panel, cut with "..." when it does not fit. */
+    private static void centered(GuiGraphicsExtractor gfx, Font font, Component text, int panelX, int y, int color) {
+        String s = text.getString();
+        int room = WIDTH - 2 * PAD;
+        if (font.width(s) > room) {
+            s = font.plainSubstrByWidth(s, room - font.width("...")) + "...";
+        }
+        gfx.text(font, s, panelX + (WIDTH - font.width(s)) / 2, y, color, false);
+    }
+
+    /** A stack count in the slot's bottom-right corner like vanilla's, made smaller when it is too wide. */
+    private static void slotCount(GuiGraphicsExtractor gfx, Font font, String text, int slotX, int slotY) {
+        int w = font.width(text);
+        float scale = Math.min(1f, 16f / w);
+        gfx.pose().pushMatrix();
+        gfx.pose().translate(slotX + SLOT - 1, slotY + SLOT - 1);
+        gfx.pose().scale(scale, scale);
+        gfx.text(font, text, -w, -8, 0xFFFFFFFF, true);
+        gfx.pose().popMatrix();
     }
 
     /** The grey container panel with the bevelled edge that every vanilla inventory has. */
@@ -322,25 +351,6 @@ public final class FurnacePanels {
         return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    /** "64", "1.2k". */
-    static String count(int n) {
-        return n < 1000 ? Integer.toString(n) : String.format(Locale.ROOT, "%.1fk", n / 1000.0);
-    }
-
-    /** "12", "3.5". */
-    static String xp(float xp) {
-        return xp >= 100 || xp == Math.floor(xp) ? Integer.toString(Math.round(xp)) : String.format(Locale.ROOT, "%.1f", xp);
-    }
-
-    /** "0:45", "12:03", "1:02:30". */
-    static String time(int ticks) {
-        int seconds = (ticks + 19) / 20;
-        int h = seconds / 3600;
-        int m = seconds / 60 % 60;
-        int s = seconds % 60;
-        return h > 0 ? String.format(Locale.ROOT, "%d:%02d:%02d", h, m, s) : String.format(Locale.ROOT, "%d:%02d", m, s);
-    }
-
     /** The radius slider: 1 up to what the server allows. Saved when you let go. */
     static final class RadiusSlider extends AbstractSliderButton {
         private int max = FurnaceCollectMod.maxRadius.getDefault();
@@ -365,7 +375,7 @@ public final class FurnacePanels {
             updateMessage();
         }
 
-        private int radius() {
+        int radius() {
             return max <= 1 ? 1 : 1 + (int) Math.round(value * (max - 1));
         }
 
@@ -376,8 +386,9 @@ public final class FurnacePanels {
 
         @Override
         protected void applyValue() {
-            // Snap to whole blocks so the handle sits where the number says.
+            // Snap to whole blocks so the handle sits where the number says, and show the new reach at once.
             value = max <= 1 ? 1 : (radius() - 1) / (double) (max - 1);
+            FurnaceClient.preview(radius());
         }
 
         @Override
@@ -398,8 +409,9 @@ public final class FurnacePanels {
         private void save() {
             if (radius() != FurnaceCollectMod.radius.get()) {
                 FurnaceCollectMod.radius.set(radius());
-                FurnaceClient.send(FurnaceRequest.QUERY);
             }
+            FurnaceClient.preview(0);
+            FurnaceClient.send(FurnaceRequest.QUERY);
         }
     }
 }
