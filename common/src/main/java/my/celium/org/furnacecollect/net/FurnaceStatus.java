@@ -28,7 +28,7 @@ import net.minecraft.resources.Identifier;
  */
 public record FurnaceStatus(int radius, int maxRadius, int furnaces, int active, int toSmelt, int ready, float xp,
         int ticksLeft, int noFuel, int full, List<Entry> smelting, String result, int amount) implements CustomPacketPayload {
-    public static final int MAX_ENTRIES = 10;
+    public static final int MAX_ENTRIES = 5;
 
     /** One kind of item being smelted: its registry id and how many. */
     public record Entry(String item, int count) {

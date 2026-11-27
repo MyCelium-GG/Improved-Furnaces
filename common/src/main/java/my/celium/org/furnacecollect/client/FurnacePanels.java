@@ -214,10 +214,10 @@ public final class FurnacePanels {
         // What is being smelted, in slot boxes like the furnace's own.
         int gridW = SLOTS_PER_ROW * SLOT;
         int gridX = x + (WIDTH - gridW) / 2;
-        int gridY = y + imageHeight - PAD - 2 * SLOT;
+        int gridY = y + imageHeight - PAD - SLOT;
         gfx.text(font, Component.translatable("furnacecollect.info.smelting"), x + PAD, gridY - 10, LABEL, false);
         List<FurnaceStatus.Entry> entries = status.smelting();
-        for (int i = 0; i < 2 * SLOTS_PER_ROW; i++) {
+        for (int i = 0; i < SLOTS_PER_ROW; i++) {
             int sx = gridX + (i % SLOTS_PER_ROW) * SLOT;
             int sy = gridY + (i / SLOTS_PER_ROW) * SLOT;
             slot(gfx, sx, sy);
@@ -266,8 +266,9 @@ public final class FurnacePanels {
         centered(gfx, font, range, x, y + 40, LABEL);
 
         // The furnace's arrow, filled as far as the work in range is done.
+        // Flame and arrow side by side, centred together like the furnace's own.
         int arrowY = y + 80;
-        int arrowX = x + (WIDTH - 24) / 2;
+        int arrowX = x + (WIDTH - (14 + 4 + 24)) / 2 + 18;
         gfx.blit(RenderPipelines.GUI_TEXTURED, FURNACE_TEXTURE, arrowX, arrowY, 79f, 34f, 24, 16, 256, 256);
         if (status != null && server) {
             int total = status.ready() + status.toSmelt();
@@ -277,6 +278,9 @@ public final class FurnacePanels {
             }
             if (status.active() > 0 && status.noFuel() < status.active()) {
                 gfx.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_SPRITE, arrowX - 18, arrowY + 1, 14, 14);
+            } else {
+                // Unlit: the furnace's dark flame outline, from its background.
+                gfx.blit(RenderPipelines.GUI_TEXTURED, FURNACE_TEXTURE, arrowX - 18, arrowY + 1, 56f, 36f, 14, 14, 256, 256);
             }
             centered(gfx, font, Component.translatable("furnacecollect.controls.progress", Numbers.count(status.ready()), Numbers.count(total)),
                     x, arrowY + 20, LABEL);
