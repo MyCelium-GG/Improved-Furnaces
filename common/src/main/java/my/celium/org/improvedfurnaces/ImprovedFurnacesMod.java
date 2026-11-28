@@ -27,7 +27,7 @@ public final class ImprovedFurnacesMod {
 
     public static final ModMetadata META = ModMetadata.builder(ID, "Improved Furnaces", "1.0.0")
             .author("MyCelium")
-            .website("https://www.curseforge.com/minecraft/mc-mods/improved-furnaces")
+            .website("https://www.curseforge.com/projects/1837072")
             .updateUrl("https://wiki.mycelium-gg.org/updates/improvedfurnaces.json")
             .build();
 
