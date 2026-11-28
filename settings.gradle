@@ -42,7 +42,7 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'furnacecollect'
+rootProject.name = 'improvedfurnaces'
 
 // Other Minecraft lines: ./gradlew build -Pmc=26.2 loads mc/26.2.properties
 // over gradle.properties and takes Mycel from its <version>-26.2 JitPack tag.

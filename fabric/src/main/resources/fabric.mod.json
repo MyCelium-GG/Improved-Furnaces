@@ -11,14 +11,14 @@
   "icon": "assets/${mod_id}/icon.png",
   "environment": "*",
   "mixins": [
-    "furnacecollect.mixins.json"
+    "improvedfurnaces.mixins.json"
   ],
   "entrypoints": {
     "main": [
-      "my.celium.org.furnacecollect.fabric.FurnaceCollectFabric"
+      "my.celium.org.improvedfurnaces.fabric.ImprovedFurnacesFabric"
     ],
     "client": [
-      "my.celium.org.furnacecollect.fabric.FurnaceCollectFabricClient"
+      "my.celium.org.improvedfurnaces.fabric.ImprovedFurnacesFabricClient"
     ]
   },
   "depends": {

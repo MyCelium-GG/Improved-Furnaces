@@ -82,22 +82,22 @@ jobs:
         with:
           name: jars-${{ env.MC_LINE }}
           path: |
-            fabric/build/libs/furnacecollect-fabric-${{ env.MC_LINE }}-*.jar
-            forge/build/libs/furnacecollect-forge-${{ env.MC_LINE }}-*.jar
-            neoforge/build/libs/furnacecollect-neoforge-${{ env.MC_LINE }}-*.jar
+            fabric/build/libs/improvedfurnaces-fabric-${{ env.MC_LINE }}-*.jar
+            forge/build/libs/improvedfurnaces-forge-${{ env.MC_LINE }}-*.jar
+            neoforge/build/libs/improvedfurnaces-neoforge-${{ env.MC_LINE }}-*.jar
           if-no-files-found: error
       - name: Upload to CurseForge
         if: ${{ github.event_name == 'push' || inputs.curseforge }}
         uses: MyCelium-GG/MyCel-Lib/.github/actions/curseforge-upload@v1
         with:
           token: ${{ secrets.CURSEFORGE_TOKEN }}
-          name: Furnace Collect
+          name: Improved Furnaces
           version: ${{ env.TAG }}
           minecraft-version: ${{ env.MC_VERSIONS }}
           files: |
-            fabric=fabric/build/libs/furnacecollect-fabric-${{ env.MC_LINE }}-*.jar
-            forge=forge/build/libs/furnacecollect-forge-${{ env.MC_LINE }}-*.jar
-            neoforge=neoforge/build/libs/furnacecollect-neoforge-${{ env.MC_LINE }}-*.jar
+            fabric=fabric/build/libs/improvedfurnaces-fabric-${{ env.MC_LINE }}-*.jar
+            forge=forge/build/libs/improvedfurnaces-forge-${{ env.MC_LINE }}-*.jar
+            neoforge=neoforge/build/libs/improvedfurnaces-neoforge-${{ env.MC_LINE }}-*.jar
 
   github:
     needs: publish
@@ -122,9 +122,9 @@ jobs:
             exit 0
           fi
           gh release create "$TAG" \
-            --title "Furnace Collect $TAG" \
+            --title "Improved Furnaces $TAG" \
             --notes "For Minecraft 26.3, 26.2 and 26.1 (26.1-26.1.2) on Fabric, Forge and NeoForge: pick the jar named for your loader and Minecraft. Requires Mycel and Java 25." \
-            $(find jars -name 'furnacecollect-*.jar' | grep -vE -- '-(sources|javadoc)\.jar$' | sort)
+            $(find jars -name 'improvedfurnaces-*.jar' | grep -vE -- '-(sources|javadoc)\.jar$' | sort)
 
   # Only for new tags: re-running an old release by hand must not announce it
   # again.
