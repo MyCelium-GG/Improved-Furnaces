@@ -4,9 +4,9 @@
 
 ![A furnace screen with the Furnace Info panel on the left and the Improved Furnaces panel on the right: 173 furnaces, 10k items to smelt, 105 ready, 25.2 XP, 10:40 left, 172 need fuel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/panels.png)
 
-## Furnace Info (left panel)
+## The info panel
 
-Everything about the furnaces in range at a glance:
+On the left of the furnace screen: everything about the furnaces in range at a glance.
 
 - **Furnaces:** how many furnaces, blast furnaces and smokers are in range, how many are smelting and how many have a full output slot
 - **To smelt:** how many items still wait in the input slots
@@ -18,7 +18,9 @@ Everything about the furnaces in range at a glance:
 
 Hover any line for a short explanation. Big numbers are shortened, so 12,345 shows as 12k.
 
-## Collect All, Refill Fuel and the range (right panel)
+## The collect panel
+
+On the right of the furnace screen:
 
 - **Collect All** takes the finished items out of every furnace in range and puts them in your inventory, and gives you the XP, just like taking them out by hand
 - **Refill Fuel** gives every furnace that would run out enough fuel from your inventory to finish its items. It uses the fuel already in that furnace, or your longest-burning fuel. It never uses lava buckets or the items being smelted
