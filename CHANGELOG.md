@@ -1,0 +1,12 @@
+# Changelog
+
+## [1.0.0] - 2026-11-29
+
+### Added
+- Furnace Info panel on the left of every furnace, blast furnace and smoker screen: how many furnaces are in range, items left to smelt, finished items, the XP waiting, the time left, furnaces that need fuel, and what is being smelted right now.
+- Collect All: takes the finished items out of every furnace in range into your inventory, with the XP.
+- Refill Fuel: gives every furnace that would run out enough fuel from your inventory to finish. Never uses lava buckets or the items being smelted.
+- Range slider from 1 to 16 blocks, with a live count of the furnaces in range.
+- Server settings for the largest range and to turn Collect All or Refill Fuel off.
+- Installed without Mycel, the game still starts: the mod stays off and tells you in chat that Mycel is missing, with a download link.
+- 11 languages.

@@ -239,7 +239,7 @@ public final class FurnacePanels {
     private static void row(GuiGraphicsExtractor gfx, Font font, ItemStack icon, Component text, int color, int x, int y,
             int mouseX, int mouseY, Component tip) {
         gfx.item(icon, x + PAD - 1, y);
-        gfx.text(font, font.plainSubstrByWidth(text.getString(), WIDTH - 2 * PAD - 18), x + PAD + 18, y + 4, color, false);
+        fitted(gfx, font, text.getString(), x + PAD + 18, y + 4, WIDTH - 2 * PAD - 18, color, false);
         if (mouseX >= x && mouseX < x + WIDTH && mouseY >= y && mouseY < y + ROW - 1) {
             gfx.setTooltipForNextFrame(font.split(tip, 180), mouseX, mouseY);
         }
@@ -299,18 +299,39 @@ public final class FurnacePanels {
     // ------------------------------------------------------------------ drawing helpers
 
     private static void title(GuiGraphicsExtractor gfx, Font font, Component text, int x, int y) {
-        String s = font.plainSubstrByWidth(text.getString(), WIDTH - 2 * PAD);
-        gfx.text(font, s, x + (WIDTH - font.width(s)) / 2, y + 6, LABEL, false);
+        fitted(gfx, font, text.getString(), x + PAD, y + 6, WIDTH - 2 * PAD, LABEL, true);
     }
 
-    /** One line centred in a panel, cut with "..." when it does not fit. */
+    /** One line centred in a panel, made smaller when it does not fit. */
     private static void centered(GuiGraphicsExtractor gfx, Font font, Component text, int panelX, int y, int color) {
-        String s = text.getString();
-        int room = WIDTH - 2 * PAD;
-        if (font.width(s) > room) {
-            s = font.plainSubstrByWidth(s, room - font.width("...")) + "...";
+        fitted(gfx, font, text.getString(), panelX + PAD, y, WIDTH - 2 * PAD, color, true);
+    }
+
+    /** Smallest text scale; anything still too wide is cut with "...". */
+    static final float MIN_SCALE = 0.7f;
+
+    /**
+     * Text in {@code room} pixels: drawn smaller when it is too wide (longer languages), so the numbers at
+     * the end are never cut off. Only beyond {@link #MIN_SCALE} is the end replaced with "...".
+     */
+    static void fitted(GuiGraphicsExtractor gfx, Font font, String s, int x, int y, int room, int color, boolean center) {
+        int w = font.width(s);
+        if (w <= room) {
+            gfx.text(font, s, center ? x + (room - w) / 2 : x, y, color, false);
+            return;
         }
-        gfx.text(font, s, panelX + (WIDTH - font.width(s)) / 2, y, color, false);
+        float scale = Math.max(MIN_SCALE, room / (float) w);
+        int max = (int) (room / scale);
+        if (w > max) {
+            s = font.plainSubstrByWidth(s, max - font.width("...")) + "...";
+            w = font.width(s);
+        }
+        float drawn = w * scale;
+        gfx.pose().pushMatrix();
+        gfx.pose().translate(center ? x + (room - drawn) / 2f : x, y + (8 - 8 * scale) / 2f);
+        gfx.pose().scale(scale, scale);
+        gfx.text(font, s, 0, 0, color, false);
+        gfx.pose().popMatrix();
     }
 
     /** A stack count in the slot's bottom-right corner like vanilla's, made smaller when it is too wide. */
