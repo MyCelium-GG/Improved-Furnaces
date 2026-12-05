@@ -1,5 +1,6 @@
 package my.celium.org.improvedfurnaces.client;
 
+import my.celium.org.improvedfurnaces.compat.ClientCompat;
 import java.util.List;
 
 import my.celium.org.improvedfurnaces.ImprovedFurnacesMod;
@@ -14,7 +15,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.improvedfurnaces.compat.Pipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -95,7 +96,7 @@ public final class FurnacePanels {
                 .build();
         widgets = List.of(slider, refuel, collect);
         for (AbstractWidget widget : widgets) {
-            widget.visible = false;
+            ClientCompat.setVisible(widget, false);
         }
     }
 
@@ -165,7 +166,7 @@ public final class FurnacePanels {
         refuel.setPosition(x, panelY + 52);
         collect.setPosition(x, panelY + imageHeight - PAD - 20);
         for (AbstractWidget widget : widgets) {
-            widget.visible = controlsShown;
+            ClientCompat.setVisible(widget, controlsShown);
             widget.active = server;
         }
         FurnaceStatus status = FurnaceClient.status();
@@ -269,18 +270,18 @@ public final class FurnacePanels {
         // Flame and arrow side by side, centred together like the furnace's own.
         int arrowY = y + 80;
         int arrowX = x + (WIDTH - (14 + 4 + 24)) / 2 + 18;
-        gfx.blit(RenderPipelines.GUI_TEXTURED, FURNACE_TEXTURE, arrowX, arrowY, 79f, 34f, 24, 16, 256, 256);
+        gfx.blit(Pipelines.TEXTURED, FURNACE_TEXTURE, arrowX, arrowY, 79f, 34f, 24, 16, 256, 256);
         if (status != null && server) {
             int total = status.ready() + status.toSmelt();
             int filled = total == 0 ? 0 : (int) Math.ceil(24.0 * status.ready() / total);
             if (filled > 0) {
-                gfx.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_SPRITE, 24, 16, 0, 0, arrowX, arrowY, filled, 16);
+                gfx.blitSprite(Pipelines.TEXTURED, BURN_SPRITE, 24, 16, 0, 0, arrowX, arrowY, filled, 16);
             }
             if (status.active() > 0 && status.noFuel() < status.active()) {
-                gfx.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_SPRITE, arrowX - 18, arrowY + 1, 14, 14);
+                gfx.blitSprite(Pipelines.TEXTURED, LIT_SPRITE, arrowX - 18, arrowY + 1, 14, 14);
             } else {
                 // Unlit: the furnace's dark flame outline, from its background.
-                gfx.blit(RenderPipelines.GUI_TEXTURED, FURNACE_TEXTURE, arrowX - 18, arrowY + 1, 56f, 36f, 14, 14, 256, 256);
+                gfx.blit(Pipelines.TEXTURED, FURNACE_TEXTURE, arrowX - 18, arrowY + 1, 56f, 36f, 14, 14, 256, 256);
             }
             centered(gfx, font, Component.translatable("improvedfurnaces.controls.progress", Numbers.count(status.ready()), Numbers.count(total)),
                     x, arrowY + 20, LABEL);
