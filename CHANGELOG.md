@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- Collect All and Refill Fuel skip furnaces the player could not open by hand, such as furnaces inside spawn protection.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

@@ -69,13 +69,18 @@ public final class FurnaceServer {
                     return;
                 }
                 LAST_CLICK.put(player.getUUID(), now);
+                // Clicks only touch furnaces the player could open by hand: not inside spawn protection
+                // (or whatever else the server or a claim mod blocks through mayInteract).
+                List<AbstractFurnaceBlockEntity> usable = furnaces.stream()
+                        .filter(furnace -> level.mayInteract(player, furnace.getBlockPos()))
+                        .toList();
                 if (player.isSpectator()) {
                     result = "spectator";
                 } else if (request.action() == FurnaceRequest.COLLECT) {
                     if (!ImprovedFurnacesMod.allowCollect.get()) {
                         result = "collect_off";
                     } else {
-                        int[] done = collect(player, furnaces);
+                        int[] done = collect(player, usable);
                         amount = done[0];
                         result = done[0] == 0 ? (done[1] > 0 ? "inventory_full" : "nothing_ready")
                                 : done[1] > 0 ? "collected_full" : "collected";
@@ -84,7 +89,7 @@ public final class FurnaceServer {
                     if (!ImprovedFurnacesMod.allowRefuel.get()) {
                         result = "refuel_off";
                     } else {
-                        int[] done = refuel(level, player, furnaces);
+                        int[] done = refuel(level, player, usable);
                         amount = done[0];
                         result = done[0] > 0 ? "refueled" : done[1] > 0 ? "no_fuel_items" : "fuel_enough";
                     }
