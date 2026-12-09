@@ -48,9 +48,10 @@ Edit `config/improvedfurnaces.json` and reload live with `/mycel reload improved
 
 - Works on furnaces, blast furnaces and smokers, and on every furnace in range at once, whatever type
 - Only counts furnaces in loaded chunks
+- Collect All and Refill Fuel skip furnaces you could not open by hand, such as furnaces inside spawn protection
 - If both panels don't fit next to an open recipe book, they hide until you close it
 - Install it on the server and on every client that wants the panels. In singleplayer it always works. On a server without it, the panels say so and the buttons stay off
-- Fabric, Forge and NeoForge, Minecraft 26.1 to 26.3, Java 25. On Fabric you also need Fabric API
+- Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it), Java 25. On Fabric you also need Fabric API
 - Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Without it the game still starts, and Improved Furnaces tells you in chat that Mycel is missing
 
 Also from MyCelium: [Brewing+](https://www.curseforge.com/minecraft/mc-mods/brewing-plus) · [InstantXP](https://www.curseforge.com/minecraft/mc-mods/instant-xp-pickup) · [AutoBlockRefiller](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)

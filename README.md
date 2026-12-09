@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/improved-furnaces"><img src="https://img.shields.io/curseforge/dt/1837072?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/improved-furnaces/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.3"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/improved-furnaces/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.4-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.4"></a>
   <img src="https://img.shields.io/badge/loaders-Fabric%2C%20Forge%2C%20NeoForge-1E88E5?style=flat-square" alt="Fabric, Forge, NeoForge">
   <img src="https://img.shields.io/badge/side-client%20%2B%20server-8E44AD?style=flat-square" alt="Client and server">
   <img src="https://img.shields.io/badge/Java-25-E76F00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25">
@@ -41,4 +41,4 @@
 
 ![Good to know](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/good-to-know.svg)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/good-to-know-box.svg" alt="Works on furnaces, blast furnaces and smokers, and on every furnace in range at once, whatever type Only counts furnaces in loaded chunks If both panels don't fit next to an open recipe book, they hide until you close it Install it on the server and on every client that wants the panels. In singleplayer it always works. On a server without it, the panels say so and the buttons stay off Fabric, For" width="100%">
+<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/banners/good-to-know-box.svg" alt="Works on furnaces, blast furnaces and smokers, and on every furnace in range at once, whatever type Only counts furnaces in loaded chunks Collect All and Refill Fuel skip furnaces you could not open by hand, such as furnaces inside spawn protection If both panels don't fit next to an open recipe book, they hide until you close it Install it on the server and on every client that wants the panels. " width="100%">
