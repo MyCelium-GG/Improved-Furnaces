@@ -25,7 +25,7 @@ import my.celium.org.network.PacketDefinition;
 public final class ImprovedFurnacesMod {
     public static final String ID = "improvedfurnaces";
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "Improved Furnaces", "1.1.1")
+    public static final ModMetadata META = ModMetadata.builder(ID, "Improved Furnaces", "1.1.2")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/improved-furnaces")
             .updateUrl("https://wiki.mycelium-gg.org/updates/improvedfurnaces.json")
