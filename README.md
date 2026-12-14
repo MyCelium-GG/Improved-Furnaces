@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/header.svg" alt="Improved Furnaces" width="100%">
-</p>
+![Improved Furnaces](docs/img/page/title.png)
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/improved-furnaces"><img src="https://img.shields.io/curseforge/dt/1837072?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
@@ -13,32 +11,72 @@
   <a href="https://github.com/MyCelium-GG/Improved-Furnaces/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/Improved-Furnaces?style=flat-square&color=F2C14E" alt="License"></a>
 </p>
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/mycel-required.svg" alt="Mycel is required: this mod needs the Mycel library to run. Install Mycel next to it, for the same Minecraft version and loader. Download it from CurseForge." width="100%"></a>
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/improvedfurnaces/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
 
-![About the mod](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/about-the-mod.svg)
+![A furnace screen with the info panel on the left and the collect panel on the right: 173 furnaces, 10k items to smelt, 105 ready, 25.2 XP](docs/img/page/panels.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/about.svg" alt="Improved Furnaces Improved Furnaces is a Minecraft mod that lets you manage all your furnaces from any one of them. Open a furnace, blast furnace or smoker and two panels appear beside it: on the left you see what every furnace around you is doing, on the right you collect everything that is done or refuel them all with one click. No more walking down a wall of furnaces and opening each one." width="100%">
+![What it does](docs/img/page/h-what-it-does.png)
 
-![A furnace screen with the Furnace Info panel on the left and the Improved Furnaces panel on the right: 173 furnaces, 10k items to smelt, 105 ready, 25.2 XP, 10:40 left, 172 need fuel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/panels.png)
+A wall of furnaces smelts fast, but then you walk along it and open every single one. With Improved Furnaces you open one furnace and manage all of them. It works for furnaces, blast furnaces and smokers.
 
-![The info panel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/the-info-panel.svg)
+![See everything at once](docs/img/page/h-see-everything-at-once.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/the-info-panel-box.svg" alt="On the left of the furnace screen: everything about the furnaces in range at a glance. Furnaces: How many furnaces, blast furnaces and smokers are in range, how many are smelting and how many have a full output slot To smelt: How many items still wait in the input slots Ready: How many finished items wait in the output slots XP: How much experience you get when you collect them Time left: Until th" width="100%">
+The panel on the left tells you about all furnaces around you: how many are smelting, how many items still wait, how many are ready, how much XP you'll get, how long it takes and how many need fuel. Hover a line for an explanation.
 
-![The collect panel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/the-collect-panel.svg)
+![Collect and refuel with one click](docs/img/page/h-collect-and-refuel-with-one-click.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/the-collect-panel-box.svg" alt="On the right of the furnace screen: Collect All: Takes the finished items out of every furnace in range and puts them in your inventory, and gives you the XP, just like taking them out by hand Refill Fuel: Gives every furnace that would run out enough fuel from your inventory to finish its items. It uses the fuel already in that furnace, or your longest-burning fuel. It never uses lava buckets or " width="100%">
+**Collect All** on the right takes the finished items out of every furnace and puts them in your inventory. You get the XP too, just as if you had done it by hand.
 
-![After Collect All: the panel says Collected: 114, and iron, gold, bricks, glass and charcoal are in the inventory](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/collected.png)
+**Refill Fuel** gives each furnace that would run out enough fuel to finish. It takes the fuel from your inventory, and never uses lava buckets or the items you're smelting.
 
-![With the range set to 3 blocks, only the 4 nearest furnaces count](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/range.png)
+![After Collect All: iron, gold, bricks, glass and charcoal are in the inventory](docs/img/page/collected.png)
 
-![Settings](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/settings.svg)
+![Set your range](docs/img/page/h-set-your-range.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/settings-table.svg" alt="Settings table: showInfo, true, Show the Furnace Info panel; showControls, true, Show the panel with Collect All, Refill Fuel and the range; radius, 8, Your range in blocks; the slider changes it too; maxRadius, 16, Server: the largest range players may use (up to 32); allowCollect, true, Server: allow Collect All; allowRefuel, true, Server: allow Refill Fuel" width="100%">
+A slider sets how far away furnaces count, from 1 to 16 blocks in every direction, also above and below you. That way you can keep two furnace rooms apart.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/settings-box.svg" alt="Edit config/improvedfurnaces.json and reload live with /mycel reload improvedfurnaces." width="100%">
+Furnaces you couldn't open by hand, for example in a protected spawn, are skipped.
 
-![Good to know](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/0f74d20fc7a1/docs/img/banners/good-to-know.svg)
+![With the range set to 3 blocks, only the 4 nearest furnaces count](docs/img/page/range.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/banners/good-to-know-box.svg" alt="Works on furnaces, blast furnaces and smokers, and on every furnace in range at once, whatever type Only counts furnaces in loaded chunks Collect All and Refill Fuel skip furnaces you could not open by hand, such as furnaces inside spawn protection If both panels don't fit next to an open recipe book, they hide until you close it Install it on the server and on every client that wants the panels. " width="100%">
+![How to install](docs/img/page/h-how-to-install.png)
+
+Put Improved Furnaces and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. On a server, install it there and in the game of everyone who wants the panels. In singleplayer it always works.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+![Settings](docs/img/page/h-settings.png)
+
+The settings are in `config/improvedfurnaces.json`. You can also change them in game: from the mod list, on Fabric with Mod Menu, or with `/mycel set improvedfurnaces`.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Whether the mod does anything at all. |
+| `showInfo` | `true` | Show the Furnace Info panel. |
+| `showControls` | `true` | Show the panel with Collect All, Refill Fuel and the range. |
+| `radius` | `8` | Your range in blocks. The slider changes it too. |
+| `maxRadius` | `16` | Server: the largest range players may use (up to 32). |
+| `allowCollect` | `true` | Server: allow Collect All. |
+| `allowRefuel` | `true` | Server: allow Refill Fuel. |
+| `debug` | `false` | Log requests and what they did to the game log. |
+
+Every detail is on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/improvedfurnaces/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
+
+![More from MyCelium](docs/img/page/h-more-from-mycelium.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/brewing-plus"><img src="docs/img/page/b-brewing.png" alt="Brewing+" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/instant-xp-pickup"><img src="docs/img/page/b-instantxp.png" alt="InstantXP" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller"><img src="docs/img/page/b-autoblockrefiller.png" alt="AutoBlockRefiller" height="45"></a>
+</p>

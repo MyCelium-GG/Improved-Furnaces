@@ -1,57 +1,46 @@
-# Improved Furnaces
+![Improved Furnaces](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/title.png)
 
-**Improved Furnaces** is a Minecraft mod that lets you manage all your furnaces from any one of them. Open a furnace, blast furnace or smoker and two panels appear beside it: on the left you see what every furnace around you is doing, on the right you collect everything that is done or refuel them all with one click. No more walking down a wall of furnaces and opening each one.
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/improvedfurnaces/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
 
-![A furnace screen with the Furnace Info panel on the left and the Improved Furnaces panel on the right: 173 furnaces, 10k items to smelt, 105 ready, 25.2 XP, 10:40 left, 172 need fuel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/panels.png)
+![A furnace screen with the info panel on the left and the collect panel on the right: 173 furnaces, 10k items to smelt, 105 ready, 25.2 XP](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/panels.png)
 
-## The info panel
+![What it does](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-what-it-does.png)
 
-On the left of the furnace screen: everything about the furnaces in range at a glance.
+#### A wall of furnaces smelts fast, but then you walk along it and open every single one. With Improved Furnaces you open one furnace and manage all of them. It works for furnaces, blast furnaces and smokers.
 
-- **Furnaces:** how many furnaces, blast furnaces and smokers are in range, how many are smelting and how many have a full output slot
-- **To smelt:** how many items still wait in the input slots
-- **Ready:** how many finished items wait in the output slots
-- **XP:** how much experience you get when you collect them
-- **Time left:** until the last furnace is done (they all smelt at the same time)
-- **Need fuel:** how many furnaces will run out of fuel before their items are done
-- **Smelting:** the items being smelted right now, with their counts
+![See everything at once](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-see-everything-at-once.png)
 
-Hover any line for a short explanation. Big numbers are shortened, so 12,345 shows as 12k.
+#### The panel on the left tells you about all furnaces around you: how many are smelting, how many items still wait, how many are ready, how much XP you'll get, how long it takes and how many need fuel. Hover a line for an explanation.
 
-## The collect panel
+![Collect and refuel with one click](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-collect-and-refuel-with-one-click.png)
 
-On the right of the furnace screen:
+#### **Collect All** on the right takes the finished items out of every furnace and puts them in your inventory. You get the XP too, just as if you had done it by hand.
 
-- **Collect All** takes the finished items out of every furnace in range and puts them in your inventory, and gives you the XP, just like taking them out by hand
-- **Refill Fuel** gives every furnace that would run out enough fuel from your inventory to finish its items. It uses the fuel already in that furnace, or your longest-burning fuel. It never uses lava buckets or the items being smelted
-- **The range slider** sets how far away furnaces count, from 1 to 16 blocks in every direction, including above and below you. "In range" updates while you drag it
-- A flame and arrow show how far along everything is, like in the furnace itself
+#### **Refill Fuel** gives each furnace that would run out enough fuel to finish. It takes the fuel from your inventory, and never uses lava buckets or the items you're smelting.
 
-![After Collect All: the panel says Collected: 114, and iron, gold, bricks, glass and charcoal are in the inventory](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/collected.png)
+![After Collect All: iron, gold, bricks, glass and charcoal are in the inventory](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/collected.png)
 
-![With the range set to 3 blocks, only the 4 nearest furnaces count](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/shots/range.png)
+![Set your range](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-set-your-range.png)
 
-## Settings
+#### A slider sets how far away furnaces count, from 1 to 16 blocks in every direction, also above and below you. That way you can keep two furnace rooms apart.
 
-| Setting | Default | What it does |
-|---|---|---|
-| `showInfo` | `true` | Show the Furnace Info panel |
-| `showControls` | `true` | Show the panel with Collect All, Refill Fuel and the range |
-| `radius` | `8` | Your range in blocks; the slider changes it too |
-| `maxRadius` | `16` | Server: the largest range players may use (up to 32) |
-| `allowCollect` | `true` | Server: allow Collect All |
-| `allowRefuel` | `true` | Server: allow Refill Fuel |
+#### Furnaces you couldn't open by hand, for example in a protected spawn, are skipped.
 
-Edit `config/improvedfurnaces.json` and reload live with `/mycel reload improvedfurnaces`.
+![With the range set to 3 blocks, only the 4 nearest furnaces count](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/range.png)
 
-## Good to know
+![How to install](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-how-to-install.png)
 
-- Works on furnaces, blast furnaces and smokers, and on every furnace in range at once, whatever type
-- Only counts furnaces in loaded chunks
-- Collect All and Refill Fuel skip furnaces you could not open by hand, such as furnaces inside spawn protection
-- If both panels don't fit next to an open recipe book, they hide until you close it
-- Install it on the server and on every client that wants the panels. In singleplayer it always works. On a server without it, the panels say so and the buttons stay off
-- Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it), Java 25. On Fabric you also need Fabric API
-- Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Without it the game still starts, and Improved Furnaces tells you in chat that Mycel is missing
+#### Put Improved Furnaces and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. On a server, install it there and in the game of everyone who wants the panels. In singleplayer it always works.
 
-Also from MyCelium: [Brewing+](https://www.curseforge.com/minecraft/mc-mods/brewing-plus) · [InstantXP](https://www.curseforge.com/minecraft/mc-mods/instant-xp-pickup) · [AutoBlockRefiller](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+#### Every detail is on the wiki.
+
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/improvedfurnaces/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
+
+![More from MyCelium](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/h-more-from-mycelium.png)
+
+[![Brewing+](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-brewing.png)](https://www.curseforge.com/minecraft/mc-mods/brewing-plus)[![InstantXP](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-instantxp.png)](https://www.curseforge.com/minecraft/mc-mods/instant-xp-pickup)[![AutoBlockRefiller](https://raw.githubusercontent.com/MyCelium-GG/Improved-Furnaces/main/docs/img/page/row-autoblockrefiller.png)](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)
