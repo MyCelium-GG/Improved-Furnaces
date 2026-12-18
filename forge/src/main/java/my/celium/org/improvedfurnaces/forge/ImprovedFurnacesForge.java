@@ -15,7 +15,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
  */
 @Mod("improvedfurnaces")
 public final class ImprovedFurnacesForge {
-    public ImprovedFurnacesForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public ImprovedFurnacesForge(FMLJavaModLoadingContext context) {
         if (!ModList.isLoaded("mycel")) {
             MissingMycel.logOnce();
             PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
@@ -28,6 +28,6 @@ public final class ImprovedFurnacesForge {
             }
             return;
         }
-        ForgeSetup.start();
+        ForgeSetup.start(context);
     }
 }
